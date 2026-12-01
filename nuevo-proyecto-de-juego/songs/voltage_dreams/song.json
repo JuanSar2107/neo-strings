@@ -1,0 +1,29 @@
+{
+	"artist": "Synth Syndicate",
+	"audio": "audio.wav",
+	"bpm": 128.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 2
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 8
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 6
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 4
+		}
+	},
+	"duration": 71.25,
+	"genre": "Electro",
+	"offset": 0.0,
+	"preview_start": 7.5,
+	"title": "Voltage Dreams"
+}

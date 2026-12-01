@@ -1,0 +1,29 @@
+{
+	"artist": "Chromatic Kids",
+	"audio": "audio.wav",
+	"bpm": 114.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 1
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 8
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 6
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 3
+		}
+	},
+	"duration": 67.37,
+	"genre": "Chip Funk",
+	"offset": 0.0,
+	"preview_start": 21.05,
+	"title": "Final Boss Funk"
+}

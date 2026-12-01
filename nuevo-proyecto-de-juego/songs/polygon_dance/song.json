@@ -1,0 +1,29 @@
+{
+	"artist": "Synth Syndicate",
+	"audio": "audio.wav",
+	"bpm": 126.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 2
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 8
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 6
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 4
+		}
+	},
+	"duration": 60.95,
+	"genre": "Electro",
+	"offset": 0.0,
+	"preview_start": 19.05,
+	"title": "Polygon Dance"
+}

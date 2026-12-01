@@ -1,0 +1,19 @@
+# Copias intermedias de exportación. NeoStrings.exe ocupa 125 MB y GitHub no
+# admite archivos de más de 100 MB. Las versiones para descargar ya están
+# comprimidas en build/web/downloads/, que sí se sube.
+build/windows/
+build/linux/
+build/NeoStrings_Windows.zip
+build/NeoStrings_Linux.tar.gz
+
+# Configuración local de Claude Code y del editor
+.claude/
+.vscode/
+
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Caché del editor de Godot (se regenera al abrir el proyecto)
+nuevo-proyecto-de-juego/.godot/

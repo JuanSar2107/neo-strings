@@ -1,0 +1,29 @@
+{
+	"artist": "Lunar Arcade",
+	"audio": "audio.wav",
+	"bpm": 140.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 2
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 9
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 7
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 4
+		}
+	},
+	"duration": 65.14,
+	"genre": "Space Synth",
+	"offset": 0.0,
+	"preview_start": 6.86,
+	"title": "Starfield Runner"
+}

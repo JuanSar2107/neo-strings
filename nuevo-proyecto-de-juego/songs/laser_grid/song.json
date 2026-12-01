@@ -1,0 +1,29 @@
+{
+	"artist": "The Pixel Pilots",
+	"audio": "audio.wav",
+	"bpm": 160.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 3
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 10
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 8
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 5
+		}
+	},
+	"duration": 54.0,
+	"genre": "Chiptune",
+	"offset": 0.0,
+	"preview_start": 15.0,
+	"title": "Laser Grid"
+}

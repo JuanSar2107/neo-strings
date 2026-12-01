@@ -1,0 +1,29 @@
+{
+	"artist": "Neo Strings Band",
+	"audio": "audio.wav",
+	"bpm": 176.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 3
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 10
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 8
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 5
+		}
+	},
+	"duration": 49.09,
+	"genre": "Chip Rock",
+	"offset": 0.0,
+	"preview_start": 13.64,
+	"title": "High Score Hero"
+}

@@ -1,0 +1,29 @@
+{
+	"artist": "The Pixel Pilots",
+	"audio": "audio.wav",
+	"bpm": 165.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 3
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 10
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 8
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 5
+		}
+	},
+	"duration": 55.27,
+	"genre": "Chiptune",
+	"offset": 0.0,
+	"preview_start": 5.82,
+	"title": "Glitch Parade"
+}

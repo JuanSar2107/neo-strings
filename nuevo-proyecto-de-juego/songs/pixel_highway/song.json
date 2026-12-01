@@ -1,0 +1,29 @@
+{
+	"artist": "Neo Strings Band",
+	"audio": "audio.wav",
+	"bpm": 150.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 3
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 9
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 7
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 5
+		}
+	},
+	"duration": 57.6,
+	"genre": "Chiptune Rock",
+	"offset": 0.0,
+	"preview_start": 16.0,
+	"title": "Pixel Highway"
+}

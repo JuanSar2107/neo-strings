@@ -1,0 +1,29 @@
+{
+	"artist": "Synth Syndicate",
+	"audio": "audio.wav",
+	"bpm": 136.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 2
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 8
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 6
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 4
+		}
+	},
+	"duration": 67.06,
+	"genre": "Electro",
+	"offset": 0.0,
+	"preview_start": 7.06,
+	"title": "Data Stream"
+}

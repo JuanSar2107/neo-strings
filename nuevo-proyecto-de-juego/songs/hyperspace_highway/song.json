@@ -1,0 +1,29 @@
+{
+	"artist": "VHS Riders",
+	"audio": "audio.wav",
+	"bpm": 158.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 3
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 9
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 7
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 5
+		}
+	},
+	"duration": 57.72,
+	"genre": "Space Synth",
+	"offset": 0.0,
+	"preview_start": 6.08,
+	"title": "Hyperspace Highway"
+}

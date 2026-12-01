@@ -1,0 +1,29 @@
+{
+	"artist": "Neo Strings Band",
+	"audio": "audio.wav",
+	"bpm": 88.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 1
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 7
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 5
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 3
+		}
+	},
+	"duration": 87.27,
+	"genre": "Lo-fi Chip",
+	"offset": 0.0,
+	"preview_start": 27.27,
+	"title": "Pixel Rain"
+}

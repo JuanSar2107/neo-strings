@@ -1,0 +1,29 @@
+{
+	"artist": "Synth Syndicate",
+	"audio": "audio.wav",
+	"bpm": 124.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 2
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 8
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 6
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 4
+		}
+	},
+	"duration": 61.94,
+	"genre": "Synthpop",
+	"offset": 0.0,
+	"preview_start": 19.35,
+	"title": "Cyber Heart"
+}

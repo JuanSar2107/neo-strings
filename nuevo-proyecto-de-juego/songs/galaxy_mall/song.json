@@ -1,0 +1,29 @@
+{
+	"artist": "Chromatic Kids",
+	"audio": "audio.wav",
+	"bpm": 92.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 1
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 7
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 5
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 3
+		}
+	},
+	"duration": 83.48,
+	"genre": "Vaporwave",
+	"offset": 0.0,
+	"preview_start": 26.09,
+	"title": "Galaxy Mall"
+}

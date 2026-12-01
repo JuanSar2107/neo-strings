@@ -1,0 +1,29 @@
+{
+	"artist": "VHS Riders",
+	"audio": "audio.wav",
+	"bpm": 116.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 1
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 7
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 5
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 3
+		}
+	},
+	"duration": 74.48,
+	"genre": "Outrun",
+	"offset": 0.0,
+	"preview_start": 20.69,
+	"title": "Sunset Protocol"
+}

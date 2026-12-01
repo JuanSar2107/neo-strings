@@ -1,0 +1,29 @@
+{
+	"artist": "Neo Strings Band",
+	"audio": "audio.wav",
+	"bpm": 96.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 1
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 5
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 4
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 2
+		}
+	},
+	"duration": 50.0,
+	"genre": "Lo-fi Chip",
+	"offset": 0.0,
+	"preview_start": 25.0,
+	"title": "Midnight Arcade"
+}

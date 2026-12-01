@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo Strings · Juego de ritmo pixel art</title>
+<meta name="description" content="Neo Strings: juego de ritmo 2D en pixel art con cinco carriles, 33 canciones, multiplicador hasta ×16 y soporte de mando. Descarga gratis para Windows y Linux.">
+<meta property="og:title" content="Neo Strings · Juego de ritmo pixel art">
+<meta property="og:description" content="Cinco cuerdas, un solo ritmo. 33 canciones, 4 dificultades y multiplicador hasta ×16. Gratis para Windows y Linux.">
+<meta property="og:image" content="media/gameplay_x16.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="media/icon.png">
+<style>
+  :root {
+    --bg: #07041a;
+    --bg2: #0d0726;
+    --panel: #120832;
+    --line: #3a1d6e;
+    --purple: #8a4dff;
+    --pink: #ff3bd4;
+    --cyan: #5cf2ff;
+    --yellow: #ffd23f;
+    --text: #e8e2ff;
+    --dim: #a99bd6;
+    --l0: #ffd23f; --l1: #ff3b5c; --l2: #3b8bff; --l3: #3bdc5a; --l4: #ff8a1f;
+    --mono: "Consolas", "Lucida Console", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 var(--mono);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Líneas de escaneo muy suaves, como una pantalla CRT */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.12) 2px 3px);
+  }
+  img.px, .px img { image-rendering: pixelated; image-rendering: crisp-edges; }
+  a { color: var(--cyan); }
+  .wrap { width: min(1100px, 100% - 40px); margin: 0 auto; }
+
+  /* ---------- Navegación ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(7, 4, 26, .88); backdrop-filter: blur(6px);
+    border-bottom: 2px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; gap: 22px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--yellow); text-decoration: none; font-weight: 700; letter-spacing: 3px; }
+  .brand img { width: 32px; height: 32px; }
+  nav ul { display: flex; gap: 20px; list-style: none; margin: 0 0 0 auto; padding: 0; }
+  nav ul a { color: var(--dim); text-decoration: none; text-transform: uppercase; font-size: 13px; letter-spacing: 2px; }
+  nav ul a:hover { color: var(--text); }
+  .nav-dl { padding: 8px 14px !important; font-size: 13px !important; }
+
+  /* ---------- Botones estilo arcade ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 28px; border: 0; cursor: pointer; text-decoration: none;
+    font: 700 18px var(--mono); letter-spacing: 2px; text-transform: uppercase;
+    color: #1a0b33; background: var(--yellow);
+    box-shadow: 0 6px 0 #b8860b, 0 0 0 3px #1a0b33, 0 6px 0 3px #1a0b33, 0 0 28px rgba(255, 210, 63, .35);
+    transition: transform .08s, box-shadow .08s, filter .15s;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #b8860b, 0 0 0 3px #1a0b33, 0 1px 0 3px #1a0b33; }
+  .btn.alt { color: var(--text); background: var(--panel); box-shadow: 0 6px 0 #05020f, 0 0 0 3px var(--purple), 0 6px 0 3px var(--purple); }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+
+  /* ---------- Portada ---------- */
+  .hero { position: relative; overflow: hidden; border-bottom: 2px solid var(--line); }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url("media/gameplay_x16.png") center / cover no-repeat;
+    image-rendering: pixelated; filter: saturate(1.2); opacity: .28;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background: radial-gradient(ellipse at 50% 40%, rgba(7,4,26,.35), var(--bg) 78%);
+  }
+  .hero .wrap { position: relative; z-index: 2; text-align: center; padding: 70px 0 64px; }
+  .hero .logo { width: min(642px, 100%); height: auto; filter: drop-shadow(0 0 24px rgba(255, 59, 212, .35)); }
+  .tagline { margin: 14px 0 0; color: var(--cyan); letter-spacing: 4px; text-transform: uppercase; }
+  .lead { max-width: 680px; margin: 22px auto 34px; color: var(--text); font-size: 18px; }
+  .hero-actions { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .meta { color: var(--dim); font-size: 13px; letter-spacing: 1px; }
+  .meta a { color: var(--dim); }
+  .strings { display: grid; gap: 4px; margin-top: 46px; }
+  .strings span { height: 3px; border-radius: 2px; background: currentColor; opacity: .75; animation: hum 2.4s ease-in-out infinite; }
+  .strings span:nth-child(1) { color: var(--l0); }
+  .strings span:nth-child(2) { color: var(--l1); animation-delay: .2s; }
+  .strings span:nth-child(3) { color: var(--l2); animation-delay: .4s; }
+  .strings span:nth-child(4) { color: var(--l3); animation-delay: .6s; }
+  .strings span:nth-child(5) { color: var(--l4); animation-delay: .8s; }
+  @keyframes hum { 0%, 100% { transform: scaleX(.92); opacity: .45; } 50% { transform: scaleX(1); opacity: .9; } }
+
+  /* ---------- Secciones ---------- */
+  section { padding: 84px 0; }
+  section:nth-of-type(even) { background: var(--bg2); }
+  h2 {
+    margin: 0 0 10px; font-size: clamp(26px, 4vw, 38px); letter-spacing: 4px; text-transform: uppercase;
+    color: var(--yellow); text-shadow: 3px 3px 0 #1a0b33, 0 0 18px rgba(255, 210, 63, .25);
+  }
+  .kicker { color: var(--pink); letter-spacing: 4px; text-transform: uppercase; font-size: 13px; margin: 0 0 6px; }
+  .intro { color: var(--dim); max-width: 720px; margin: 0 0 40px; }
+  .frame {
+    position: relative; background: #000; padding: 6px;
+    border: 3px solid var(--purple);
+    box-shadow: 0 0 0 3px #05020f, 0 0 0 6px var(--line), 0 0 40px rgba(138, 77, 255, .35);
+  }
+
+  /* ---------- Tráiler ---------- */
+  .video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; image-rendering: pixelated; }
+
+  /* ---------- Cifras ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 40px 0 0; }
+  .stat { background: var(--panel); border: 2px solid var(--line); padding: 18px; text-align: center; }
+  .stat b { display: block; font-size: 34px; line-height: 1.1; color: var(--cyan); }
+  .stat span { color: var(--dim); font-size: 13px; text-transform: uppercase; letter-spacing: 2px; }
+  .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; }
+  .about p { margin: 0 0 16px; }
+  .about .frame img { display: block; width: 100%; height: auto; }
+
+  /* ---------- Características ---------- */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card {
+    background: var(--panel); border: 2px solid var(--line); border-top: 4px solid var(--c, var(--purple));
+    padding: 22px 22px 20px;
+  }
+  .card h3 { margin: 10px 0 8px; font-size: 17px; letter-spacing: 1px; text-transform: uppercase; color: var(--text); }
+  .card p { margin: 0; color: var(--dim); font-size: 14.5px; }
+  .gem {
+    width: 56px; height: 32px; background: url("media/notes.png") 0 0 / 280px 32px no-repeat;
+    image-rendering: pixelated;
+  }
+
+  /* ---------- Galería ---------- */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .shot { margin: 0; cursor: zoom-in; }
+  .shot .frame { padding: 4px; border-width: 2px; transition: transform .15s, box-shadow .15s; }
+  .shot:hover .frame { transform: translateY(-3px); box-shadow: 0 0 0 3px #05020f, 0 0 0 6px var(--pink), 0 0 34px rgba(255, 59, 212, .4); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { color: var(--dim); font-size: 13px; margin-top: 10px; }
+  .shot figcaption b { color: var(--text); }
+  .lightbox {
+    position: fixed; inset: 0; z-index: 60; display: none; place-items: center;
+    background: rgba(3, 1, 10, .92); padding: 24px; cursor: zoom-out;
+  }
+  .lightbox.open { display: grid; }
+  .lightbox img { max-width: 100%; max-height: 82vh; width: 1280px; height: auto; border: 3px solid var(--purple); }
+  .lightbox p { color: var(--text); text-align: center; margin: 14px 0 0; }
+
+  /* ---------- Cómo se juega ---------- */
+  .how { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 2px solid var(--line); }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; }
+  th { color: var(--pink); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+  .dot { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+  kbd {
+    display: inline-block; min-width: 28px; padding: 2px 7px; text-align: center;
+    font: 700 13px var(--mono); color: var(--text); background: #1d0f42;
+    border: 1px solid var(--purple); border-bottom-width: 3px;
+  }
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .steps li { position: relative; padding: 0 0 22px 56px; counter-increment: s; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: -2px; width: 38px; height: 38px;
+    display: grid; place-items: center; font-weight: 700; color: #1a0b33; background: var(--c, var(--yellow));
+  }
+  .steps li:nth-child(2) { --c: var(--cyan); }
+  .steps li:nth-child(3) { --c: var(--pink); }
+  .steps li:nth-child(4) { --c: var(--l3); }
+  .steps b { color: var(--text); }
+  .steps p { margin: 4px 0 0; color: var(--dim); font-size: 14.5px; }
+
+  /* ---------- Descargar ---------- */
+  .downloads { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 22px; margin-bottom: 34px; }
+  .dl { background: var(--panel); border: 2px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .dl.main { border-color: var(--yellow); box-shadow: 0 0 30px rgba(255, 210, 63, .15); }
+  .dl .btn { white-space: nowrap; }
+  @media (max-width: 1180px) {
+    .downloads { grid-template-columns: 1fr 1fr; }
+    .downloads .dl.main { grid-column: 1 / -1; }
+  }
+  .dl h3 { margin: 0; font-size: 22px; text-transform: uppercase; letter-spacing: 2px; }
+  .dl .tag { align-self: flex-start; font-size: 11px; letter-spacing: 2px; padding: 3px 8px; color: #1a0b33; background: var(--yellow); font-weight: 700; }
+  .dl p, .dl li { color: var(--dim); font-size: 14.5px; margin: 0; }
+  .dl ul { margin: 0; padding-left: 18px; }
+  .dl .btn { align-self: flex-start; margin-top: auto; }
+  .note {
+    display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start;
+    background: #1a0b2e; border: 2px dashed var(--l4); padding: 18px 20px; margin-bottom: 22px;
+  }
+  .note strong { color: var(--l4); }
+  .note p { margin: 4px 0 0; color: var(--dim); font-size: 14.5px; }
+  .reqs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .reqs div { background: var(--panel); border: 2px solid var(--line); padding: 14px 16px; }
+  .reqs span { display: block; font-size: 11px; letter-spacing: 2px; color: var(--pink); text-transform: uppercase; }
+
+  /* ---------- Preguntas ---------- */
+  details { background: var(--panel); border: 2px solid var(--line); margin-bottom: 12px; }
+  summary { cursor: pointer; padding: 16px 20px; font-weight: 700; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "►"; color: var(--pink); margin-right: 12px; display: inline-block; transition: transform .15s; }
+  details[open] summary::before { transform: rotate(90deg); }
+  details p { margin: 0; padding: 0 20px 18px 46px; color: var(--dim); }
+
+  footer { border-top: 2px solid var(--line); padding: 34px 0; color: var(--dim); font-size: 13px; text-align: center; }
+  footer .strings { max-width: 260px; margin: 0 auto 18px; }
+
+  :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+  code { font: 13px var(--mono); color: var(--text); background: #1d0f42; padding: 1px 6px; }
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    .nav-dl { margin-left: auto; }
+    .about, .how, .downloads { grid-template-columns: 1fr; }
+    .features, .gallery { grid-template-columns: 1fr 1fr; }
+    .stats, .reqs { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .features, .gallery { grid-template-columns: 1fr; }
+    .btn { padding: 14px 18px; font-size: 15px; }
+    section { padding: 60px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .strings span { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     CONFIGURACIÓN: si subes los archivos a otro sitio (por ejemplo
+     GitHub Releases), cambia estos enlaces. Todos los botones de
+     descarga de la página usan estos dos valores.
+     ============================================================ -->
+<script>
+  const DOWNLOADS = {
+    installer: "downloads/NeoStrings_Setup.exe",
+    zip: "downloads/NeoStrings_Windows.zip",
+    linux: "downloads/NeoStrings_Linux.tar.gz",
+  };
+</script>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img class="px" src="media/icon.png" alt="">NEO STRINGS</a>
+    <ul>
+      <li><a href="#trailer">Tráiler</a></li>
+      <li><a href="#juego">El juego</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#como-jugar">Cómo jugar</a></li>
+      <li><a href="#descargar">Descargar</a></li>
+    </ul>
+    <a class="btn nav-dl" href="#descargar">Descargar</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="logo px" src="media/logo.png" width="321" height="61" alt="Neo Strings">
+    <p class="tagline">♪ Cinco cuerdas, un solo ritmo ♪</p>
+    <p class="lead">Un juego de ritmo en pixel art inspirado en los clásicos arcade de los 90 y 2000. Pulsa los cinco botones de colores al compás de la música, encadena combos y lleva tu multiplicador hasta ×16.</p>
+    <div class="hero-actions">
+      <a class="btn" id="hero-dl" data-dl="installer" href="downloads/NeoStrings_Setup.exe">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h3l-4 5-4-5h3zM2 13h12v2H2z"/></svg>
+        <span id="hero-dl-text">Descargar para Windows</span>
+      </a>
+      <div class="meta" id="hero-meta">Gratis · v1.0 · Windows: <a data-dl="installer" href="downloads/NeoStrings_Setup.exe">instalador</a> o <a data-dl="zip" href="downloads/NeoStrings_Windows.zip">portable (.zip)</a> · <a data-dl="linux" href="downloads/NeoStrings_Linux.tar.gz">Linux (.tar.gz)</a></div>
+    </div>
+    <div class="strings" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<main>
+
+<section id="trailer">
+  <div class="wrap">
+    <p class="kicker">Tráiler</p>
+    <h2>Míralo en acción</h2>
+    <p class="intro">Partida real en dificultad experta: notas largas, acordes y el multiplicador bonus subiendo hasta ×16. Sube el volumen.</p>
+    <div class="frame video">
+      <video controls preload="none" poster="media/gameplay_x16.png" playsinline>
+        <source src="media/trailer.webm" type="video/webm">
+        Tu navegador no puede reproducir este vídeo.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="juego">
+  <div class="wrap">
+    <div class="about">
+      <div>
+        <p class="kicker">El juego</p>
+        <h2>¿Qué es Neo Strings?</h2>
+        <p>Las notas caen por cinco carriles de colores —<span style="color:var(--l0)">amarillo</span>, <span style="color:var(--l1)">rojo</span>, <span style="color:var(--l2)">azul</span>, <span style="color:var(--l3)">verde</span> y <span style="color:var(--l4)">naranja</span>— y tienes que pulsar el botón correcto justo cuando llegan a la línea de golpeo.</p>
+        <p>Cada acierto se califica como <b style="color:var(--l0)">PERFECT</b>, <b style="color:var(--cyan)">GREAT</b> o <b style="color:var(--l3)">GOOD</b> según tu precisión. Mantén el combo para subir el multiplicador, atrapa las notas bonus ★ y no dejes que tu barra de energía llegue a cero.</p>
+        <p>Todo con una estética synthwave retro: neones, cuadrículas en perspectiva, focos que barren el escenario y un ecualizador que reacciona a la música de verdad.</p>
+      </div>
+      <figure class="shot frame" style="margin:0" data-full="media/gameplay_bonus.png" data-caption="Modo bonus activo: bordes arcoíris y multiplicador total ×4">
+        <img class="px" src="media/gameplay_bonus.png" width="640" height="360" alt="Partida con el modo bonus activo">
+      </figure>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>33</b><span>Canciones</span></div>
+      <div class="stat"><b>4</b><span>Dificultades</span></div>
+      <div class="stat"><b>×16</b><span>Multiplicador máx.</span></div>
+      <div class="stat"><b>5</b><span>Carriles</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="caracteristicas">
+  <div class="wrap">
+    <p class="kicker">Características</p>
+    <h2>Todo lo que trae</h2>
+    <p class="intro">Un juego musical completo, no una demo: mecánicas, menús, récords y herramientas para crear tus propias canciones.</p>
+    <div class="features">
+      <article class="card" style="--c:var(--l0)">
+        <div class="gem" style="background-position:0 0" aria-hidden="true"></div>
+        <h3>Notas, acordes y notas largas</h3>
+        <p>Notas sueltas, acordes de varios botones a la vez y notas largas que hay que mantener pulsadas hasta el final.</p>
+      </article>
+      <article class="card" style="--c:var(--l1)">
+        <div class="gem" style="background-position:-56px 0" aria-hidden="true"></div>
+        <h3>Sincronización precisa</h3>
+        <p>El tiempo sale del reloj real del audio, no de temporizadores. Incluye calibración con metrónomo para ajustar el retardo de tu equipo.</p>
+      </article>
+      <article class="card" style="--c:var(--l2)">
+        <div class="gem" style="background-position:-112px 0" aria-hidden="true"></div>
+        <h3>33 canciones, 132 charts</h3>
+        <p>Synthwave, chiptune, outrun y más, de 88 a 180 BPM. Cada canción en fácil, medio, difícil y experto, con vista previa y récord personal.</p>
+      </article>
+      <article class="card" style="--c:var(--l3)">
+        <div class="gem" style="background-position:-168px 0" aria-hidden="true"></div>
+        <h3>Multiplicador hasta ×16</h3>
+        <p>El combo sube el multiplicador hasta ×4 y las notas bonus ★ lo multiplican otra vez por ×2 y ×4. Encadénalas y la autopista se vuelve arcoíris.</p>
+      </article>
+      <article class="card" style="--c:var(--l4)">
+        <div class="gem" style="background-position:-224px 0" aria-hidden="true"></div>
+        <h3>Teclado o mando USB</h3>
+        <p>Juega con teclado, mando de Xbox o genérico, o guitarra USB. Cada acción admite hasta 4 teclas o botones, todo configurable.</p>
+      </article>
+      <article class="card" style="--c:var(--pink)">
+        <div class="gem" style="background-position:0 0;filter:hue-rotate(270deg)" aria-hidden="true"></div>
+        <h3>Crea tus canciones</h3>
+        <p>Añade tu música (OGG, WAV o MP3) con un archivo de texto, o graba un chart tocando la canción en el modo grabación.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <p class="kicker">Galería</p>
+    <h2>Capturas</h2>
+    <p class="intro">Imágenes reales del juego. Haz clic en cualquiera para verla en grande.</p>
+    <div class="gallery">
+      <figure class="shot" data-full="media/menu.png" data-caption="Menú principal">
+        <div class="frame"><img class="px" src="media/menu.png" width="640" height="360" loading="lazy" alt="Menú principal de Neo Strings"></div>
+        <figcaption><b>Menú principal.</b> El logo y los focos laten con la música.</figcaption>
+      </figure>
+      <figure class="shot" data-full="media/song_select.png" data-caption="Selección de canción">
+        <div class="frame"><img class="px" src="media/song_select.png" width="640" height="360" loading="lazy" alt="Pantalla de selección de canción"></div>
+        <figcaption><b>Selección de canción.</b> Datos, dificultad, récord y vista previa.</figcaption>
+      </figure>
+      <figure class="shot" data-full="media/gameplay_x16.png" data-caption="Multiplicador total ×16">
+        <div class="frame"><img class="px" src="media/gameplay_x16.png" width="640" height="360" loading="lazy" alt="Partida con multiplicador ×16"></div>
+        <figcaption><b>Multiplicador ×16.</b> Combo ×4 por bonus ×4.</figcaption>
+      </figure>
+      <figure class="shot" data-full="media/results.png" data-caption="Pantalla de resultados">
+        <div class="frame"><img class="px" src="media/results.png" width="640" height="360" loading="lazy" alt="Pantalla de resultados con rango S"></div>
+        <figcaption><b>Resultados.</b> Rango, estadísticas y registro de errores.</figcaption>
+      </figure>
+      <figure class="shot" data-full="media/controls.png" data-caption="Editor de controles">
+        <div class="frame"><img class="px" src="media/controls.png" width="640" height="360" loading="lazy" alt="Editor de controles"></div>
+        <figcaption><b>Controles.</b> Asigna varias teclas y botones a cada acción.</figcaption>
+      </figure>
+      <figure class="shot" data-full="media/settings.png" data-caption="Configuración">
+        <div class="frame"><img class="px" src="media/settings.png" width="640" height="360" loading="lazy" alt="Pantalla de configuración"></div>
+        <figcaption><b>Configuración.</b> Volumen, velocidad, calibración y pantalla.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="como-jugar">
+  <div class="wrap">
+    <p class="kicker">Cómo jugar</p>
+    <h2>Controles</h2>
+    <p class="intro">Funcionan a la vez teclado y mando, y todo se puede cambiar en <b>Menú principal → Controles</b>.</p>
+    <div class="how">
+      <table>
+        <thead><tr><th>Carril</th><th>Teclado</th><th>Mando</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dot" style="--c:var(--l0)"></span>Amarillo</td><td><kbd>D</kbd></td><td><kbd>Y</kbd></td></tr>
+          <tr><td><span class="dot" style="--c:var(--l1)"></span>Rojo</td><td><kbd>F</kbd></td><td><kbd>B</kbd></td></tr>
+          <tr><td><span class="dot" style="--c:var(--l2)"></span>Azul</td><td><kbd>J</kbd></td><td><kbd>X</kbd></td></tr>
+          <tr><td><span class="dot" style="--c:var(--l3)"></span>Verde</td><td><kbd>K</kbd></td><td><kbd>A</kbd></td></tr>
+          <tr><td><span class="dot" style="--c:var(--l4)"></span>Naranja</td><td><kbd>L</kbd></td><td><kbd>LB</kbd></td></tr>
+          <tr><td>Pausa</td><td><kbd>ESC</kbd></td><td><kbd>START</kbd></td></tr>
+          <tr><td>Pantalla completa</td><td><kbd>F11</kbd></td><td>—</td></tr>
+        </tbody>
+      </table>
+      <ol class="steps">
+        <li><b>Elige canción y dificultad</b><p>Escucha la vista previa y mira tu récord antes de empezar.</p></li>
+        <li><b>Pulsa al llegar a la línea</b><p>Cuanto más justo, mejor: PERFECT, GREAT o GOOD.</p></li>
+        <li><b>Mantén el combo</b><p>Cada 10 notas seguidas sube el multiplicador. Un fallo lo reinicia.</p></li>
+        <li><b>Atrapa las notas ★</b><p>Brillan con un halo de colores y multiplican tu puntuación.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="descargar">
+  <div class="wrap">
+    <p class="kicker">Descargar</p>
+    <h2>Juega gratis</h2>
+    <p class="intro">En Windows elige el instalador (recomendado) o la versión portable, que funciona sin instalar nada. En Linux, descarga el .tar.gz.</p>
+    <div class="downloads">
+      <div class="dl main">
+        <span class="tag">RECOMENDADO</span>
+        <h3>Windows · Instalador</h3>
+        <ul>
+          <li>Crea accesos directos en el menú Inicio y, si quieres, en el escritorio.</li>
+          <li>Aparece en «Agregar o quitar programas» para desinstalarlo.</li>
+          <li>No necesita permisos de administrador.</li>
+        </ul>
+        <a class="btn" data-dl="installer" href="downloads/NeoStrings_Setup.exe">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h3l-4 5-4-5h3zM2 13h12v2H2z"/></svg>
+          Descargar instalador
+        </a>
+        <p>NeoStrings_Setup.exe · <span data-size="installer">41 MB</span></p>
+      </div>
+      <div class="dl">
+        <h3>Windows · Portable</h3>
+        <ul>
+          <li>Descomprime y abre <b>NeoStrings.exe</b>.</li>
+          <li>Ideal para llevarlo en un USB o probarlo rápido.</li>
+        </ul>
+        <a class="btn alt" data-dl="zip" href="downloads/NeoStrings_Windows.zip">Descargar .zip</a>
+        <p>NeoStrings_Windows.zip · <span data-size="zip">52 MB</span></p>
+      </div>
+      <div class="dl" id="linux">
+        <h3>Linux (.tar.gz)</h3>
+        <ul>
+          <li>Para Ubuntu, Linux Mint, Fedora, Debian, Arch… (64 bits).</li>
+          <li>Descomprime y abre <b>NeoStrings.x86_64</b>. Sin instalación.</li>
+          <li>Funciona con X11 y Wayland.</li>
+        </ul>
+        <a class="btn alt" data-dl="linux" href="downloads/NeoStrings_Linux.tar.gz">Descargar para Linux</a>
+        <p>NeoStrings_Linux.tar.gz · <span data-size="linux">43 MB</span></p>
+      </div>
+    </div>
+    <div class="note" style="border-color:var(--l3)">
+      <strong style="color:var(--l3)">$</strong>
+      <div>
+        <strong style="color:var(--l3)">En Linux, desde una terminal:</strong>
+        <p><code>tar -xzf NeoStrings_Linux.tar.gz &amp;&amp; ./NeoStrings/NeoStrings.x86_64</code><br>Si no se abre con doble clic, dale permiso de ejecución con <code>chmod +x NeoStrings.x86_64</code>.</p>
+      </div>
+    </div>
+    <div class="note">
+      <strong>⚠</strong>
+      <div>
+        <strong>¿Windows dice «Windows protegió tu PC»?</strong>
+        <p>Es normal en juegos independientes que no están firmados digitalmente. Pulsa <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</p>
+      </div>
+    </div>
+    <div class="reqs">
+      <div><span>Sistema</span>Windows 10 / 11 o Linux, 64 bits</div>
+      <div><span>Gráficos</span>Compatible con OpenGL 3.3</div>
+      <div><span>Espacio</span>~130 MB</div>
+      <div><span>Controles</span>Teclado o mando USB</div>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap">
+    <p class="kicker">Preguntas</p>
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Es gratis?</summary><p>Sí, completamente gratis, sin anuncios ni compras.</p></details>
+    <details><summary>¿Funciona en Linux, Mac o móvil?</summary><p>Hay versión para <b>Windows</b> y para <b>Linux</b> (64 bits). Para Mac todavía no. En móvil tampoco: el juego necesita teclado o mando y aún no tiene controles táctiles.</p></details>
+    <details><summary>¿Puedo añadir mis propias canciones?</summary><p>Sí. Crea una carpeta con tu audio (OGG, WAV o MP3), un archivo song.json con sus datos y los charts de notas. También puedes grabar un chart tocando la canción con el modo grabación (tecla R en la selección de canciones).</p></details>
+    <details><summary>Las notas no coinciden con el sonido. ¿Qué hago?</summary><p>Ve a Configuración → Calibrar desfase, pulsa al ritmo del metrónomo y el juego ajustará el retardo de tu equipo de audio automáticamente.</p></details>
+    <details><summary>¿Dónde se guardan mis récords?</summary><p>En Windows: %APPDATA%\Godot\app_userdata\Neo Strings. En Linux: ~/.local/share/godot/app_userdata/Neo Strings. Desinstalar o borrar el juego no los borra.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="strings" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  Neo Strings · Hecho con Godot Engine · Música y gráficos generados para el juego.
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Captura ampliada">
+  <div>
+    <img class="px" id="lightbox-img" alt="">
+    <p id="lightbox-caption"></p>
+  </div>
+</div>
+
+<script>
+  // Aplica los enlaces de descarga configurados arriba.
+  document.querySelectorAll("[data-dl]").forEach(a => { a.href = DOWNLOADS[a.dataset.dl]; });
+
+  // Muestra el tamaño real de cada descarga si el servidor lo informa.
+  for (const key of Object.keys(DOWNLOADS)) {
+    fetch(DOWNLOADS[key], { method: "HEAD" }).then(r => {
+      const bytes = Number(r.headers.get("content-length"));
+      if (r.ok && bytes > 0) document.querySelectorAll(`[data-size="${key}"]`)
+        .forEach(el => { el.textContent = Math.round(bytes / 1048576) + " MB"; });
+    }).catch(() => {});
+  }
+
+  // El botón principal se adapta al sistema del visitante.
+  const ua = navigator.userAgent;
+  if (/Linux/i.test(ua) && !/Android/i.test(ua)) {
+    const heroBtn = document.getElementById("hero-dl");
+    heroBtn.dataset.dl = "linux";
+    heroBtn.href = DOWNLOADS.linux;
+    document.getElementById("hero-dl-text").textContent = "Descargar para Linux";
+  }
+
+  // Galería ampliable.
+  const box = document.getElementById("lightbox");
+  const boxImg = document.getElementById("lightbox-img");
+  const boxCap = document.getElementById("lightbox-caption");
+  document.querySelectorAll("[data-full]").forEach(fig => {
+    fig.tabIndex = 0;
+    const open = () => {
+      boxImg.src = fig.dataset.full;
+      boxImg.alt = fig.dataset.caption;
+      boxCap.textContent = fig.dataset.caption;
+      box.classList.add("open");
+    };
+    fig.addEventListener("click", open);
+    fig.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+  });
+  box.addEventListener("click", () => box.classList.remove("open"));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") box.classList.remove("open"); });
+
+  // Los vídeos .webm grabados en el navegador no guardan su duración;
+  // este truco la calcula para que la barra de progreso funcione.
+  const video = document.querySelector("video");
+  video.addEventListener("loadedmetadata", () => {
+    if (video.duration === Infinity) {
+      video.currentTime = 1e101;
+      video.addEventListener("timeupdate", function fix() {
+        video.removeEventListener("timeupdate", fix);
+        video.currentTime = 0;
+      });
+    }
+  });
+</script>
+</body>
+</html>

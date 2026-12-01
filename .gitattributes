@@ -1,0 +1,12 @@
+# Archivos de texto con saltos de línea LF (necesario para los scripts del contenedor).
+* text=auto eol=lf
+
+# Binarios: nunca modificarlos.
+*.exe binary
+*.zip binary
+*.gz binary
+*.webm binary
+*.png binary
+*.wav binary
+*.ico binary
+*.x86_64 binary

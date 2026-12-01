@@ -1,0 +1,29 @@
+{
+	"artist": "The Pixel Pilots",
+	"audio": "audio.wav",
+	"bpm": 145.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 2
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 8
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 6
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 4
+		}
+	},
+	"duration": 59.59,
+	"genre": "Chip Pop",
+	"offset": 0.0,
+	"preview_start": 16.55,
+	"title": "Insert Coin"
+}

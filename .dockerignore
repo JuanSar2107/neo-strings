@@ -1,0 +1,6 @@
+# La imagen solo necesita la página (build/web) y la configuración de nginx.
+# Todo lo demás (proyecto de Godot, canciones WAV, copias de exportación) se
+# excluye para que la construcción sea rápida.
+*
+!docker/
+!build/web/

@@ -1,0 +1,29 @@
+{
+	"artist": "Lunar Arcade",
+	"audio": "audio.wav",
+	"bpm": 98.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 1
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 7
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 5
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 3
+		}
+	},
+	"duration": 88.16,
+	"genre": "Synthwave",
+	"offset": 0.0,
+	"preview_start": 34.29,
+	"title": "Afterglow Arcade"
+}

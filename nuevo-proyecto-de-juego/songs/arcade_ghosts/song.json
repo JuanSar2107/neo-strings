@@ -1,0 +1,29 @@
+{
+	"artist": "The Pixel Pilots",
+	"audio": "audio.wav",
+	"bpm": 132.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 2
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 8
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 6
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 4
+		}
+	},
+	"duration": 58.18,
+	"genre": "Chiptune",
+	"offset": 0.0,
+	"preview_start": 18.18,
+	"title": "Arcade Ghosts"
+}

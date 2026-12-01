@@ -1,0 +1,8 @@
+# Solo para probar en tu PC (Coolify no usa este archivo).
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+# Luego abre http://localhost:8080
+
+services:
+  web:
+    ports:
+      - "8080:80"

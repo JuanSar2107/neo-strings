@@ -1,0 +1,29 @@
+{
+	"artist": "Chromatic Kids",
+	"audio": "audio.wav",
+	"bpm": 138.0,
+	"charter": "Generador Neo Strings",
+	"difficulties": {
+		"easy": {
+			"chart": "easy.json",
+			"level": 2
+		},
+		"expert": {
+			"chart": "expert.json",
+			"level": 8
+		},
+		"hard": {
+			"chart": "hard.json",
+			"level": 6
+		},
+		"medium": {
+			"chart": "medium.json",
+			"level": 4
+		}
+	},
+	"duration": 62.61,
+	"genre": "Chip Pop",
+	"offset": 0.0,
+	"preview_start": 24.35,
+	"title": "8-Bit Heartbreak"
+}

@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/note.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/notes.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/effects/glow.png" id="3_glow"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[node name="Note" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Halo" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("add")
+scale = Vector2(1.8, 1.1)
+texture = ExtResource("3_glow")
+
+[node name="Gem" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 28, 16)

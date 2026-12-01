@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/common/menu_background.tscn" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/logo.png" id="3_logo"]
+[ext_resource type="Script" path="res://scripts/ui/arcade_menu.gd" id="4_menu"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("1_script")
+
+[node name="Background" parent="." instance=ExtResource("2_bg")]
+
+[node name="Logo" type="TextureRect" parent="."]
+unique_name_in_owner = true
+offset_left = 160.0
+offset_top = 26.0
+offset_right = 481.0
+offset_bottom = 87.0
+pivot_offset = Vector2(160, 30)
+texture = ExtResource("3_logo")
+stretch_mode = 2
+
+[node name="Subtitle" type="Label" parent="."]
+offset_left = 120.0
+offset_top = 90.0
+offset_right = 520.0
+offset_bottom = 101.0
+theme_override_colors/font_color = Color(0.36, 0.95, 1, 1)
+text = "♪  CINCO CUERDAS, UN SOLO RITMO  ♪"
+horizontal_alignment = 1
+
+[node name="MenuPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+offset_left = 236.0
+offset_top = 116.0
+offset_right = 404.0
+offset_bottom = 228.0
+
+[node name="Menu" type="VBoxContainer" parent="MenuPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+script = ExtResource("4_menu")
+item_width = 150
+
+[node name="Hint" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 120.0
+offset_top = 338.0
+offset_right = 520.0
+offset_bottom = 349.0
+theme_override_colors/font_color = Color(0.8, 0.75, 0.95, 1)
+text = "▲▼ ELEGIR   ENTER / A ACEPTAR   F11 PANTALLA COMPLETA"
+horizontal_alignment = 1
